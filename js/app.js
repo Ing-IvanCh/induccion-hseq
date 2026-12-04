@@ -100,7 +100,7 @@
       <div class="cliente${c.fondo ? " fondo-" + esc(c.fondo) : ""}"><img src="img/clientes/${esc(c.logo)}.png" alt="${esc(c.n)}" data-logo hidden>
       <b>${esc(c.n)}</b><small>${esc(c.s)}</small></div>`).join("")}</div>`,
     acreditaciones: () => `<div class="acred">${D.acreditaciones.map((a) => `
-      <div class="sello"><span class="sello-ico">${icono("escudo")}</span><div><b>${esc(a.t)}</b><span>${esc(a.s)}</span><small>${esc(a.d)}</small></div></div>`).join("")}</div>`,
+      <div class="sello"><span class="sello-ico">${icono("escudo")}</span><div><b>${esc(a.t)}</b><span>${esc(a.s)}</span>${a.d ? `<small>${esc(a.d)}</small>` : ""}</div></div>`).join("")}</div>`,
     mapa: () => {
       const caja = (l) => l.map((x) => `<span class="proc">${esc(x)}</span>`).join("");
       return `<div class="mapa">
@@ -130,7 +130,9 @@
         <span class="item-ico">${s.pasos ? k + 1 : icono(s.final ? "check" : s.icono)}</span>
         <div><b>${esc(it.t)}</b><p>${esc(it.d)}</p></div></li>`).join("");
     const cols = s.cols ? `<div class="cols">${s.cols.map((c) => `
-      <div class="col"><h3>${esc(c.t)}</h3><ul>${c.lista.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>`).join("")}</div>` : "";
+      <div class="col"><h3>${esc(c.t)}</h3>${c.texto ? `<p>${esc(c.texto)}</p>` : ""}${c.lista ? `<ul>${c.lista.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div>`).join("")}</div>` : "";
+    const chips = s.chips ? `<div class="chips-lista">${s.chips.map((c) => `<span>${esc(c)}</span>`).join("")}</div>` : "";
+    const graficos = [].concat(s.comp || []).filter((c) => comps[c]).map((c) => comps[c]()).join("");
     mostrar(`
       <section class="tarjeta entra" aria-labelledby="tit">
         <header class="cab">
@@ -142,7 +144,9 @@
           ${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ""}
           ${s.cita ? `<blockquote class="cita">${esc(s.cita)}</blockquote>` : ""}
           ${items ? `<ul class="items${s.pasos ? " pasos" : ""}">${items}</ul>` : ""}
-          ${cols}${s.comp && comps[s.comp] ? comps[s.comp]() : ""}
+          ${cols}${chips}${graficos}
+          ${s.citaFinal ? `<blockquote class="cita cita-final">${esc(s.citaFinal)}</blockquote>` : ""}
+          ${s.nota ? `<p class="aviso nota">${esc(s.nota)}</p>` : ""}
         </div>
         <nav class="nav">
           <button class="btn" id="bAtras">${icono("atras")} Atrás</button>

@@ -5,7 +5,7 @@ Página web para que cada trabajador haga su **inducción o reinducción HSEQ** 
 | Página | Para quién | Qué hace |
 |---|---|---|
 | `index.html` (página principal) | Área HSEQ | Panel: ingreso con clave, resultados, editor de preguntas, certificados y exportación. Tiene el botón «Ir a la inducción» para quien no es administrador |
-| `induccion.html` | Trabajador | Registro → 40 pantallas de contenido → evaluación → certificado |
+| `induccion.html` | Trabajador | Registro → 33 pantallas de contenido → evaluación → certificado |
 | `induccion.html?tipo=reinduccion` | Trabajador | Lo mismo, registrado como **Reinducción** |
 
 **Cómo funciona:** GitHub Pages publica la página gratis. GitHub no guarda datos, así que cada evaluación se envía a una **hoja de Google Sheets** a través de Google Apps Script, también gratis. Ahí quedan los registros como evidencia del SG-SST.
