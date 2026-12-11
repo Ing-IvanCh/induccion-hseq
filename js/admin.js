@@ -221,7 +221,7 @@
       </tr>`).join("")}</tbody>`;
     const titulos = [...t.querySelectorAll("thead th")].map((th) => th.textContent);
     t.querySelectorAll("tbody tr").forEach((tr) => [...tr.cells].forEach((td, k) => (td.dataset.l = titulos[k] || "")));
-    t.querySelectorAll("[data-cert]").forEach((b) => (b.onclick = () => abrirModal(window.PS.certificadoHTML(lista[+b.dataset.cert]), true)));
+    t.querySelectorAll("[data-cert]").forEach((b) => (b.onclick = () => { certActual = lista[+b.dataset.cert]; abrirModal(window.PS.certificadoHTML(certActual), true); }));
     t.querySelectorAll("[data-ver]").forEach((b) => (b.onclick = () => abrirModal(respuestasHTML(lista[+b.dataset.ver]), false)));
     t.querySelectorAll("[data-borrar]").forEach((b) => (b.onclick = () => pedirEliminar([lista[+b.dataset.borrar]])));
     t.querySelectorAll("[data-sel]").forEach((c) => (c.onchange = () => { const r = lista[+c.dataset.sel]; c.checked ? sel.add(r.id) : sel.delete(r.id); pintar(); }));
@@ -294,15 +294,15 @@
     document.getElementById("modalCuerpo").innerHTML = html;
     document.getElementById("bImprimir").hidden = !imprimible;
     document.querySelector(".modal-caja > .nav").hidden = !!sinPie;
-    document.body.classList.toggle("imprime-modal", imprimible);
     modal.hidden = false;
     (document.getElementById(sinPie ? "bNoBorrar" : "bCerrar") || document.getElementById("bCerrar")).focus();
   }
-  const cerrarModal = () => { modal.hidden = true; document.body.classList.remove("imprime-modal"); };
+  const cerrarModal = () => { modal.hidden = true; };
   document.getElementById("bCerrar").onclick = cerrarModal;
   modal.addEventListener("click", (e) => { if (e.target === modal) cerrarModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) cerrarModal(); });
-  document.getElementById("bImprimir").onclick = () => { try { window.print(); } catch (e) {} };
+  let certActual = null;
+  document.getElementById("bImprimir").onclick = () => { if (certActual) window.PS.imprimirCertificado(certActual); };
   document.getElementById("bSalir").onclick = () => {
     if (editor.sucio() && !editor.confirmarSalida()) return;
     guardarClave(""); registros = []; pestana = "resultados"; vistaIngreso();

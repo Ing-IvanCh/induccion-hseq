@@ -349,13 +349,24 @@ textarea{resize:vertical}
   .stack td.col-sel{padding-inline-start:0}.stack td.col-sel::before{display:none}
 }
 
-/* ---------- Impresión: solo el certificado ---------- */
+/* ---------- Impresión: solo el certificado, una hoja horizontal ---------- */
+#zonaImpresion{display:none}
 @media print{
-  @page{size:landscape;margin:10mm}
-  body{background:#fff}
-  body *{visibility:hidden}
-  .cert,.cert *{visibility:visible}
-  .cert{position:absolute;inset:0;border:0;padding:0}
-  .admin:not(.imprime-modal) .cert{display:none}
-  .modal{position:static;background:none}.modal-caja{max-height:none;overflow:visible}
+  @page{size:landscape;margin:8mm}
+  html,body{background:#fff!important;min-height:0!important;height:auto!important;display:block!important}
+  body.imprimiendo>*:not(#zonaImpresion){display:none!important}
+  body:not(.imprimiendo) .cert{display:none}
+  body.imprimiendo #zonaImpresion{display:block!important}
+  #zonaImpresion{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #zonaImpresion .cert{border:0;border-radius:0;padding:0;box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  #zonaImpresion .cert-marco{box-sizing:border-box;height:182mm;display:flex;flex-direction:column;justify-content:space-between;padding:12mm 16mm;border-width:2.5pt;outline-offset:-3mm;border-radius:3mm}
+  #zonaImpresion .cert-logo{height:16mm}
+  #zonaImpresion .cert-cod{font-size:9pt}
+  #zonaImpresion .cert-sup{font-size:13pt;margin:4mm 0 2mm}
+  #zonaImpresion .cert-txt{font-size:12pt;max-width:none;margin:1.5mm auto}
+  #zonaImpresion .cert-nombre{font-size:30pt;margin:2mm 0 3mm}
+  #zonaImpresion .cert-curso{font-size:17pt;max-width:none;margin:2mm auto}
+  #zonaImpresion .cert-pie{margin-top:6mm}
+  #zonaImpresion .cert-sello{width:26mm;height:26mm}
+  #zonaImpresion .cert-sello b{font-size:16pt}
 }

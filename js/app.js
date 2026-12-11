@@ -326,7 +326,7 @@
           </nav>
           <p class="ayuda centro">En la ventana de impresión elija «Guardar como PDF».</p>
         </section>`);
-      document.getElementById("bPdf").onclick = () => { try { window.print(); } catch (e) {} };
+      document.getElementById("bPdf").onclick = () => window.PS.imprimirCertificado(reg);
       document.getElementById("bNueva").onclick = () => { limpiar(); estado = { vista: "registro", paso: 0, datos: {}, respuestas: {}, inicio: null }; render(); };
     } else {
       const lista = fallidas.map((id) => { const q = Q.find((x) => x.id === id); return q ? `<li>${esc(q.texto)}</li>` : ""; }).join("");

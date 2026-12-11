@@ -240,6 +240,20 @@
     </article>`;
   }
 
+  // Imprime solo el certificado, en una hoja horizontal completa
+  function imprimirCertificado(reg) {
+    let zona = document.getElementById("zonaImpresion");
+    if (!zona) { zona = document.createElement("div"); zona.id = "zonaImpresion"; document.body.appendChild(zona); }
+    zona.innerHTML = certificadoHTML(reg);
+    document.body.classList.add("imprimiendo");
+    const limpiar = () => { document.body.classList.remove("imprimiendo"); window.removeEventListener("afterprint", limpiar); };
+    window.addEventListener("afterprint", limpiar);
+    // Espera a que cargue el logo antes de abrir la ventana de impresión
+    const img = zona.querySelector("img");
+    const abrir = () => { try { window.print(); } catch (e) {} };
+    if (img && !img.complete) { img.onload = img.onerror = () => setTimeout(abrir, 50); } else setTimeout(abrir, 50);
+  }
+
   function aCSV(filas, columnas) {
     const celda = (v) => { const s = String(v ?? ""); return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
     const lineas = [columnas.map((c) => celda(c.t)).join(";")];
@@ -255,5 +269,5 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
 
-  window.PS = { icono, esc, fechaLarga, fechaCorta, guardarRegistro, reenviarPendientes, listarRegistros, eliminarRegistros, cargarPreguntas, preguntasAdmin, guardarPreguntas, normalizarPregunta, esCorrecta, codigoCertificado, certificadoHTML, aCSV, descargar, modoDemo };
+  window.PS = { icono, esc, fechaLarga, fechaCorta, guardarRegistro, reenviarPendientes, listarRegistros, eliminarRegistros, cargarPreguntas, preguntasAdmin, guardarPreguntas, normalizarPregunta, esCorrecta, codigoCertificado, certificadoHTML, imprimirCertificado, aCSV, descargar, modoDemo };
 })();
