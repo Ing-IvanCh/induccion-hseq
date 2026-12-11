@@ -128,10 +128,10 @@
     const items = (s.items || []).map((it, k) => `
       <li class="item${s.pasos ? " paso" : ""}" style="--d:${k * 50}ms">
         <span class="item-ico">${s.pasos ? k + 1 : icono(s.final ? "check" : s.icono)}</span>
-        <div><b>${esc(it.t)}</b><p>${esc(it.d)}</p></div></li>`).join("");
+        <div>${it.t ? `<b>${esc(it.t)}</b>` : ""}${it.d ? `<p${it.t ? "" : ' class="solo"'}>${esc(it.d)}</p>` : ""}</div></li>`).join("");
     const cols = s.cols ? `<div class="cols">${s.cols.map((c) => `
       <div class="col"><h3>${esc(c.t)}</h3>${c.texto ? `<p>${esc(c.texto)}</p>` : ""}${c.lista ? `<ul>${c.lista.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}</div>`).join("")}</div>` : "";
-    const chips = s.chips ? `<div class="chips-lista">${s.chips.map((c) => `<span>${esc(c)}</span>`).join("")}</div>` : "";
+    const chips = s.chips ? `${s.titChips ? `<h3 class="sub-items">${esc(s.titChips)}</h3>` : ""}<div class="chips-lista">${s.chips.map((c) => `<span>${esc(c)}</span>`).join("")}</div>` : "";
     const graficos = [].concat(s.comp || []).filter((c) => comps[c]).map((c) => comps[c]()).join("");
     mostrar(`
       <section class="tarjeta entra" aria-labelledby="tit">
@@ -143,8 +143,9 @@
         <div class="cuerpo">
           ${s.intro ? `<p class="intro">${esc(s.intro)}</p>` : ""}
           ${s.cita ? `<blockquote class="cita">${esc(s.cita)}</blockquote>` : ""}
-          ${items ? `<ul class="items${s.pasos ? " pasos" : ""}">${items}</ul>` : ""}
+          ${items && !s.titItems ? `<ul class="items${s.pasos ? " pasos" : ""}">${items}</ul>` : ""}
           ${cols}${chips}${graficos}
+          ${items && s.titItems ? `<h3 class="sub-items">${esc(s.titItems)}</h3><ul class="items">${items}</ul>` : ""}
           ${s.citaFinal ? `<blockquote class="cita cita-final">${esc(s.citaFinal)}</blockquote>` : ""}
           ${s.nota ? `<p class="aviso nota">${esc(s.nota)}</p>` : ""}
         </div>

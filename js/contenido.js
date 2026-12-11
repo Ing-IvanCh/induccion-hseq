@@ -1,267 +1,241 @@
 /* ============================================================
-   CONTENIDO DE LA INDUCCIÓN — tomado de "INDUCCIÓN HSEQ 2026"
+   CONTENIDO DE LA INDUCCIÓN — según "Guion Inducción HSEQ 2026"
    Cada objeto es una pantalla. Campos:
      bloque  : nombre del bloque (aparece en la etiqueta superior)
      titulo  : título de la pantalla
      icono   : uno de los iconos definidos en comun.js
      intro   : texto de entrada (opcional)
-     items   : lista de tarjetas { t: título, d: descripción } (opcional)
-     cols    : dos columnas de listas { t, lista: [] } (opcional)
-     comp    : componente gráfico (clientes, acreditaciones, mapa, phva, residuos)
+     cita    : frase destacada al inicio (opcional)
+     citaFinal: frase destacada al final (opcional)
+     items   : tarjetas { t: título, d: descripción } (opcional)
      pasos   : true para mostrar los items como pasos numerados
-     cita    : frase destacada (opcional)
+     cols    : columnas { t, texto?, lista? } (opcional)
+     chips   : lista corta de etiquetas (opcional)
+     titItems: subtítulo antes de las tarjetas (opcional)
+     titChips: subtítulo antes de las etiquetas (opcional)
+     comp    : componente gráfico o lista de ellos
+               (clientes, acreditaciones, mapa, phva, residuos)
+     nota    : aviso al final de la pantalla (opcional)
    Para agregar o quitar temas, edite este arreglo.
    ============================================================ */
 window.PS_CONTENIDO = [
   /* ---------- 1. BIENVENIDA ---------- */
-  { bloque: "Bienvenida", titulo: "¡Bienvenidos a la inducción HSEQ!", icono: "casco",
-    intro: "Estamos encantados de tenerlos aquí mientras exploramos juntos nuestro compromiso con la seguridad, la calidad y el medio ambiente en Process Solutions. Su participación es clave para nuestro éxito en estos aspectos.",
+  { bloque: "Bienvenida", titulo: "Inducción y reinducción HSEQ 2026", icono: "casco",
+    intro: "¡Bienvenidos! En Process Solutions trabajamos bajo los más altos estándares de seguridad, calidad y sostenibilidad. Tu participación activa es clave para el éxito de nuestra operación." },
+  { bloque: "Bienvenida", titulo: "¿Quiénes somos y qué hacemos?", icono: "empresa", titItems: "¿Qué hacemos?",
+    intro: "Somos una empresa colombiana fundada en 2008, especializada en soluciones tecnológicas de automatización, control y optimización para industrias de procesos. Lideramos la implementación de tecnologías avanzadas en comunicaciones industriales, bombeo y simulación de fluidos, software de distribución de gas, comunicación inalámbrica, sistemas de control distribuido y detección de fugas, generando valor en cada operación de nuestros clientes.",
     items: [
-      { t: "Duración", d: "Entre 20 y 30 minutos. Avance a su ritmo con los botones Atrás y Siguiente." },
-      { t: "Evaluación final", d: "Al terminar presentará una evaluación corta. Se aprueba con el 80 % o más." },
-      { t: "Certificado", d: "Si aprueba, descarga de inmediato su certificado de participación y aprobación." }
+      { t: "", d: "Automatización y control de procesos industriales (ICS)." },
+      { t: "", d: "Desarrollo de interfaces HMI, gestión de alarmas y análisis de riesgos." },
+      { t: "", d: "Integración de sistemas de automatización, control, seguridad y optimización industrial." },
+      { t: "", d: "Mantenimiento y migración de sistemas de control (DCS, PLC, RTU, SCADA, SIS)." },
+      { t: "", d: "Simulación de sistemas de transporte, distribución y procesamiento de hidrocarburos (gemelos digitales)." }
     ] },
-  { bloque: "Bienvenida", titulo: "¿Quiénes somos?", icono: "empresa",
-    intro: "Somos una empresa colombiana fundada en 2008, especializada en soluciones tecnológicas de automatización, control y optimización para industrias de procesos.",
-    items: [
-      { t: "Experiencia", d: "Hemos liderado la implementación de tecnologías avanzadas en comunicaciones industriales, bombeo de fluidos, simulación de fluidos, software de distribución de gas, comunicación inalámbrica, sistemas de control distribuido y detección de fugas, entre otros." },
-      { t: "Valor", d: "Proveemos servicios y tecnología de punta generando valor a los procesos de nuestros clientes." }
-    ] },
-  { bloque: "Bienvenida", titulo: "¿Qué hacemos?", icono: "engranaje",
-    intro: "Soluciones de automatización:",
-    items: [
-      { t: "Automatización y control", d: "Automatización y control de procesos industriales (ICS)." },
-      { t: "HMI y alarmas", d: "Desarrollo de interfaces HMI, gestión de alarmas y análisis de riesgos." },
-      { t: "Integración", d: "Integración de sistemas de automatización, control, seguridad y optimización industrial." },
-      { t: "Mantenimiento", d: "Mantenimiento y migración de sistemas de control." },
-      { t: "Simulación", d: "Simulación de sistemas de transporte, distribución y procesamiento de hidrocarburos: gemelos digitales." }
-    ] },
-  { bloque: "Bienvenida", titulo: "Nuestros clientes", icono: "estrella", comp: "clientes",
-    intro: "Trabajamos con empresas líderes de los sectores de hidrocarburos, energía, petroquímica y servicios públicos." },
-  { bloque: "Bienvenida", titulo: "Nuestras acreditaciones", icono: "escudo", comp: "acreditaciones",
-    intro: "Nuestro Sistema Integrado de Gestión está certificado por Bureau Veritas, y somos aliados certificados de Honeywell." },
+  { bloque: "Bienvenida", titulo: "Nuestros clientes y acreditaciones", icono: "estrella",
+    comp: ["clientes", "acreditaciones"] },
 
   /* ---------- 2. DIRECCIONAMIENTO ---------- */
-  { bloque: "Direccionamiento", titulo: "Nuestra misión", icono: "bandera",
-    cita: "Contribuir al desarrollo de una industria más eficiente, segura y confiable a través de sistemas de automatización, control y optimización de los procesos industriales de nuestros clientes, mediante la combinación única de tecnología, experiencia, conocimiento e innovación de nuestros proveedores, consultores y empleados en un ámbito de mejoramiento continuo de la calidad, la seguridad y el desempeño ambiental, asegurando una operación sostenible y redituable." },
-  { bloque: "Direccionamiento", titulo: "Nuestra visión", icono: "ojo",
-    cita: "Liderar la optimización industrial mediante la integración de tecnologías de Control de Procesos, Ciberseguridad e Inteligencia Artificial, garantizando la sostenibilidad ambiental y la eficiencia operacional de nuestros clientes, impulsados por la experiencia y el desarrollo continuo de nuestro equipo humano." },
-  { bloque: "Direccionamiento", titulo: "Mapa de procesos", icono: "mapa", comp: "mapa",
-    intro: "Los procesos de la compañía se organizan en tres niveles. Todos trabajan juntos para convertir las necesidades del cliente en su satisfacción." },
+  { bloque: "Direccionamiento", titulo: "Nuestra misión y visión", icono: "bandera",
+    cols: [
+      { t: "Misión", texto: "Contribuir al desarrollo de una industria más eficiente, segura y confiable a través de sistemas de automatización, control y optimización de los procesos industriales de nuestros clientes, mediante la combinación única de tecnología, experiencia, conocimiento e innovación de nuestros proveedores, consultores y colaboradores, en un ámbito de mejoramiento continuo de la calidad, la seguridad y el desempeño ambiental, asegurando una operación sostenible y rentable." },
+      { t: "Visión", texto: "Liderar la optimización industrial mediante la integración de tecnologías de control de procesos, ciberseguridad e inteligencia artificial, garantizando la sostenibilidad ambiental y la eficiencia operacional de nuestros clientes, impulsados por la experiencia y el desarrollo continuo de nuestro equipo humano." }
+    ] },
+  { bloque: "Direccionamiento", titulo: "Mapa de procesos", icono: "mapa",
+    comp: "mapa" },
 
   /* ---------- 3. SISTEMA INTEGRADO DE GESTIÓN ---------- */
-  { bloque: "Sistema integrado", titulo: "¿Qué es el Sistema Integrado de Gestión (SIG)?", icono: "capas",
-    intro: "Es un sistema que unifica varios sistemas de gestión en una sola estructura, para administrar mejor los procesos, la calidad, la seguridad, el ambiente y otros aspectos importantes.",
-    cols: [
-      { t: "Integra", lista: ["ISO 9001: gestión de la calidad", "ISO 14001: gestión ambiental", "ISO 45001: seguridad y salud en el trabajo"] },
-      { t: "¿Para qué sirve?", lista: ["Mejorar la organización interna", "Reducir riesgos laborales", "Disminuir impactos ambientales", "Aumentar la satisfacción del cliente", "Cumplir requisitos legales", "Evitar duplicidad de procesos"] }
-    ] },
-  { bloque: "Sistema integrado", titulo: "Política integral", icono: "escudo",
-    intro: "La política integral de Process Solutions asegura el cumplimiento de los requisitos legales y los compromisos con los clientes en seguridad, salud, medio ambiente y calidad, alineando sus objetivos con la misión y la visión de la empresa.",
+  { bloque: "Sistema integrado", titulo: "Sistema Integrado de Gestión (SIG) y ciclo PHVA", icono: "capas",
+    intro: "Es el conjunto de normas, procesos y buenas prácticas que guían nuestro trabajo diario para garantizar que operamos con excelencia, cuidamos el entorno y protegemos la vida de nuestro equipo. Nuestro sistema integra tres estándares internacionales clave:",
     items: [
-      { t: "Entorno seguro y saludable", d: "Prevención de riesgos laborales, del acoso laboral y sexual, y promoción del bienestar de los empleados." },
-      { t: "Cero alcohol y drogas", d: "Está prohibido el consumo de alcohol y drogas." },
-      { t: "Mejora continua", d: "Mejorar continuamente el SIG y asegurar el manejo eficiente de los recursos naturales, humanos, técnicos y financieros." },
-      { t: "Participación", d: "Se fomenta la participación activa de los trabajadores a través del COPASST y del Comité de Convivencia Laboral (CCL)." }
-    ] },
-  { bloque: "Sistema integrado", titulo: "Código de conducta empresarial", icono: "balanza",
-    intro: "Establece los principios por los cuales se rige la organización, para que sus miembros actúen conforme a los valores de la compañía. Sus pilares son:",
+      { t: "ISO 9001 – Calidad", d: "Asegura que nuestros productos y servicios cumplan con los requisitos y expectativas de nuestros clientes. Su enfoque es hacer las cosas bien desde la primera vez y buscar la mejora continua en cada proceso." },
+      { t: "ISO 14001 – Gestión ambiental", d: "Define las reglas para reducir nuestro impacto en el medio ambiente. Nos ayuda a usar los recursos de forma responsable (agua, energía, insumos), gestionar adecuadamente los residuos y prevenir la contaminación." },
+      { t: "ISO 45001 – Seguridad y Salud en el Trabajo (SST)", d: "Está diseñada para proteger la integridad física y mental de todos los colaboradores. Se enfoca en identificar peligros, evaluar riesgos y prevenir accidentes o enfermedades laborales. (Nota: aunque popularmente se le llama \"ISO 45000\", el estándar oficial certificable es la ISO 45001)." }
+    ],
+    comp: "phva" },
+  { bloque: "Sistema integrado", titulo: "Política integral HSEQ", icono: "escudo",
+    titItems: "Compromisos:",
+    intro: "Process Solutions S.A.S., dedicada a la tecnología, ingeniería y consultoría para la automatización de procesos industriales, está comprometida con la mejora continua de su Sistema Integrado de Gestión bajo los siguientes compromisos:",
     items: [
-      { t: "Respeto", d: "Prevención del acoso laboral, diversidad e inclusión." },
-      { t: "Relaciones justas", d: "Trato justo con nuestros grupos de interés y competencia sana." },
-      { t: "Integridad", d: "Anticorrupción, conflicto de intereses y uso responsable de redes sociales." },
-      { t: "Recursos", d: "Regalos y cortesías, activos de la compañía e integridad en la contabilidad." },
-      { t: "Información", d: "Privacidad de datos y protección de la información." }
+      { t: "", d: "Garantizar el cumplimiento de los requisitos legales que suscriba la organización en el desarrollo de sus actividades, así como los compromisos acordados con nuestros clientes." },
+      { t: "", d: "Satisfacer las expectativas, necesidades de nuestros clientes y de las partes interesadas pertinentes mediante el cumplimiento de los objetivos organizacionales en calidad, ambiente, salud y seguridad en el trabajo." },
+      { t: "", d: "Asegurar la disponibilidad de los recursos económicos, humanos y tecnológicos, suficientes y necesarios para el cumplimiento y mantenimiento del Sistema Integrado de Gestión." },
+      { t: "", d: "Actuar bajo los principios del código de conducta empresarial, enmarcados en la integralidad, responsabilidad y respeto." },
+      { t: "", d: "Garantizar la mejora continua del sistema de gestión mediante un enfoque sistemático y proactivo hacia la optimización de los procesos." },
+      { t: "", d: "Identificar los peligros, evaluar y valorar riesgos, estableciendo controles efectivos para eliminación de los peligros y reducir los riesgos, protegiendo la seguridad y salud integral de los trabajadores, contratistas y demás partes interesadas aplicables, garantizando un entorno laboral seguro y saludable." },
+      { t: "", d: "Asegurar las condiciones de trabajo seguras y saludables que garanticen la prevención de lesiones y deterioro de la salud, acorde con las actividades de operación y con la naturaleza específica de los riesgos SST y oportunidades SST de la organización." },
+      { t: "", d: "Fomentar un entorno laboral saludable y respetuoso mediante acciones de prevención del acoso laboral y sexual, la promoción de la calidad de vida, prevención del consumo de tabaco, alcohol y drogas, la eficacia en la atención y respuesta a emergencias en las operaciones de la empresa y el equilibrio entre el descanso y el trabajo propiciando la desconexión laboral, el desarrollo personal y profesional de nuestros colaboradores, asegurando su bienestar integral y la sostenibilidad de la organización." },
+      { t: "", d: "Fomentar y promover los canales de consulta y participación de los trabajadores, por medio del COPASST y CCL, fortaleciendo la comunicación activa entre las partes y desarrollando planes de trabajo conjuntos para el mejoramiento continuo del Sistema de Gestión." },
+      { t: "", d: "Proteger el medio ambiente implementando prácticas sostenibles que promueven la prevención de la contaminación, la mejora continua del desempeño ambiental, la adaptación al cambio climático y sostenibilidad, y la creación de una cultura de responsabilidad socio-ambiental entre todos los colaboradores y demás partes interesadas" }
     ] },
-  { bloque: "Sistema integrado", titulo: "Metodología: ciclo PHVA", icono: "ciclo", comp: "phva",
-    intro: "El Sistema Integrado de Gestión se basa en el ciclo PHVA: Planear, Hacer, Verificar y Actuar. Es un ciclo: al terminar, vuelve a empezar para mejorar siempre." },
 
   /* ---------- 4. CONCEPTOS SST ---------- */
-  { bloque: "Conceptos SST", titulo: "Peligro y riesgo", icono: "alerta",
+  { bloque: "Conceptos SST", titulo: "Conceptos básicos de SST", icono: "alerta",
+    items: [
+      { t: "Peligro", d: "Fuente, situación o acto con potencial de causar lesión, enfermedad o daño. Ejemplos: electricidad, trabajo en alturas, sustancias químicas, piso mojado." },
+      { t: "Riesgo", d: "Combinación de la probabilidad de que ocurra un evento peligroso y la severidad del daño que puede causar. Ejemplo: probabilidad de resbalar, caer y fracturarse al caminar sobre un piso mojado." },
+      { t: "Acto inseguro", d: "Acción o comportamiento incorrecto de una persona que puede provocar un accidente. Ejemplos: no usar EPP, manipular equipos sin autorización, desactivar dispositivos de seguridad." },
+      { t: "Condición insegura", d: "Estado o situación peligrosa del entorno, instalaciones o equipos. Ejemplos: cables eléctricos expuestos, herramientas defectuosas, falta de iluminación o señalización." }
+    ] },
+  { bloque: "Conceptos SST", titulo: "Incidente vs. accidente de trabajo", icono: "cruz",
     cols: [
-      { t: "Peligro", lista: ["Fuente o situación con capacidad de causar lesión, enfermedad o daño", "Ej.: electricidad, sustancias químicas, piso mojado, maquinaria en movimiento, trabajo en alturas"] },
-      { t: "Riesgo", lista: ["Probabilidad de que el peligro cause daño, junto con la gravedad de ese daño", "Ej.: peligro = piso mojado; riesgo = que una persona resbale, caiga y se fracture"] }
+      { t: "Incidente de trabajo (Res. 1401 de 2007)", texto: "Suceso acaecido en el curso del trabajo o en relación con este, que tuvo el potencial de ser un accidente, en el que hubo personas involucradas sin que sufrieran lesiones o se presentaran daños a la propiedad y/o pérdida en los procesos. Ejemplos:",
+        lista: ["Tropezar con un cable sin caer ni lesionarse.", "Cortocircuito sin lesiones ni daños materiales."] },
+      { t: "Accidente de trabajo (Ley 1562 de 2012)", texto: "Todo suceso repentino que sobrevenga por causa o con ocasión del trabajo, y que produzca en el trabajador una lesión orgánica, una perturbación funcional o psiquiátrica, una invalidez o la muerte. Aplica cuando ocurre:",
+        lista: ["Dentro del lugar de trabajo o en instalaciones de clientes.", "Durante la jornada laboral.", "Cumpliendo órdenes del empleador o bajo su autoridad."] }
     ] },
-  { bloque: "Conceptos SST", titulo: "Acto inseguro y condición insegura", icono: "persona",
-    cols: [
-      { t: "Acto inseguro (la persona)", lista: ["Acción incorrecta de una persona que puede provocar un accidente", "Se previene con capacitación, supervisión y hábitos seguros", "Ej.: no usar EPP, correr en el área de trabajo, manipular maquinaria sin autorización, desactivar dispositivos de seguridad"] },
-      { t: "Condición insegura (el entorno)", lista: ["Estado peligroso del lugar, las instalaciones o los equipos", "Se corrige con mantenimiento, orden y medidas de control", "Ej.: piso mojado sin señalizar, cables expuestos, herramientas defectuosas, falta de iluminación"] }
-    ] },
-  { bloque: "Conceptos SST", titulo: "Incidente de trabajo", icono: "rayo",
-    intro: "Suceso ocurrido en el curso del trabajo o en relación con este, que tuvo el potencial de ser un accidente, pero sin lesiones a las personas ni daños a la propiedad o pérdidas en los procesos (Resolución 1401 de 2007).",
+  { bloque: "Conceptos SST", titulo: "¿Cómo reportar un incidente o accidente?", icono: "telefono", pasos: true,
     items: [
-      { t: "Ejemplo", d: "Un trabajador tropieza con un cable, pero no cae ni se lesiona." },
-      { t: "Ejemplo", d: "Se desprende una herramienta desde altura, pero no golpea a nadie." },
-      { t: "Ejemplo", d: "Un cortocircuito que no alcanza a causar quemaduras." },
-      { t: "Ejemplo", d: "Un vehículo frena a tiempo y evita una colisión dentro de la empresa." }
+      { t: "Trabajador", d: "Informa de manera inmediata al jefe directo y al área HSEQ." },
+      { t: "Jefe inmediato", d: "Notifica al área HSEQ por llamada telefónica o correo electrónico." },
+      { t: "Área HSEQ", d: "Incidente: Brinda atención y diligencia el formato C-HSEQ-PR06-F02 (Reporte e investigación de incidentes HSEQ). · Accidente leve: Presta primeros auxilios, reporta a la ARL y remite al centro médico. · Accidente grave: Solicita ambulancia de inmediato y realiza el reporte urgente ante la ARL." },
+      { t: "Equipo Investigador (COPASST, Jefe inmediato, Trabajador, HSEQ y ARL en casos graves)", d: "Investiga el evento dentro de los 15 días siguientes (Res. 1401 de 2007). · Implementa el plan de acción dentro de los 15 días posteriores a la investigación." }
     ] },
-  { bloque: "Conceptos SST", titulo: "Accidente de trabajo", icono: "cruz",
-    intro: "Suceso repentino que sobreviene por causa o con ocasión del trabajo, y que produce en el trabajador una lesión orgánica, una perturbación funcional o psiquiátrica, una invalidez o la muerte (Ley 1562 de 2012).",
-    items: [
-      { t: "Dentro del lugar de trabajo", d: "En las instalaciones de la empresa o en el sitio del cliente." },
-      { t: "Durante la jornada laboral", d: "Mientras realiza sus funciones." },
-      { t: "Cumpliendo órdenes del empleador", d: "Incluso fuera del lugar y del horario habitual de trabajo." }
-    ] },
-  { bloque: "Conceptos SST", titulo: "¿Cómo reportar un accidente o incidente?", icono: "telefono",
-    intro: "El reporte se hace INMEDIATAMENTE, sin esperar. Este es el paso a paso:", pasos: true,
-    items: [
-      { t: "Trabajador", d: "Informa de inmediato a su jefe inmediato." },
-      { t: "Jefe inmediato", d: "Informa al área HSEQ por llamada o correo electrónico." },
-      { t: "Área HSEQ", d: "Incidente: se brinda atención y se diligencia el formato C-HSEQ-PR06-F02. Accidente leve: primeros auxilios, reporte a la ARL y remisión al centro médico. Accidente grave: se solicita ambulancia y se reporta a la ARL." },
-      { t: "Equipo investigador", d: "COPASST, jefe inmediato, trabajador accidentado y ARL (si es grave). Investigación dentro de los 15 días y plan de acción en los 15 días siguientes (Res. 1401 de 2007)." }
-    ] },
-  { bloque: "Conceptos SST", titulo: "Participación en los reportes", icono: "mensaje",
-    intro: "Cada reporte ayuda a prevenir un accidente. En la oficina encontrará el afiche «Conoce nuestro código QR»: escanéelo con el celular para reportar.",
-    items: [
-      { t: "Actos inseguros", d: "Comportamientos que pueden causar un accidente, propios o de otros." },
-      { t: "Condiciones inseguras", d: "Situaciones peligrosas del lugar, las instalaciones o los equipos." },
-      { t: "Incidentes", d: "Lo que pudo ser un accidente, aunque nadie haya resultado lesionado." },
-      { t: "Sin miedo", d: "Reportar es un deber y un derecho. El objetivo es corregir, no buscar culpables." }
-    ] },
+  { bloque: "Conceptos SST", titulo: "Participación y autorreporte HSEQ", icono: "mensaje",
+    intro: "Escanea nuestro código QR que se encuentra publicado en nuestras oficinas para realizar el autorreporte de:",
+    chips: ["Condiciones inseguras", "Actos inseguros"] },
 
-  /* ---------- 5. REGLAMENTO Y EPP ---------- */
-  { bloque: "Reglamento y EPP", titulo: "Reglamento Interno de Higiene y Seguridad Industrial", icono: "documento",
-    intro: "Documento con el que la empresa se compromete a cumplir las disposiciones legales para prevenir accidentes de trabajo y enfermedades laborales, al funcionamiento del COPASST y al desarrollo del SG-SST.",
-    items: [
-      { t: "Peligros", d: "Identifica los peligros a los que están expuestos los trabajadores." },
-      { t: "Derechos y deberes", d: "De los trabajadores en materia de seguridad y salud en el trabajo." },
-      { t: "Gestión de la salud", d: "Actividades de medicina preventiva y del trabajo." },
-      { t: "Gestión de los riesgos", d: "Recursos para desarrollar actividades permanentes del SG-SST." }
+  /* ---------- 5. MARCO INTERNO ---------- */
+  { bloque: "Marco interno", titulo: "Marco interno y gestión de contratistas", icono: "documento",
+    cols: [
+      { t: "Reglamento Interno de Higiene y Seguridad Industrial", texto: "Documento mediante el cual la empresa garantiza el cumplimiento legal para prevenir accidentes de trabajo y enfermedades laborales, regulando:",
+        lista: ["Peligros a los que están expuestos los trabajadores.", "Derechos y deberes de los colaboradores.", "Gestión de la salud y control de los riesgos.", "Funcionamiento del COPASST."] },
+      { t: "Contratistas y proveedores (Decreto 1072 de 2015, art. 2.2.4.6.28)", texto: "El empleador debe garantizar que proveedores, contratistas y subcontratistas cumplan las normas de seguridad y salud en el trabajo durante el contrato.",
+        lista: ["Mantener canales de comunicación permanentes en SST con contratistas y subcontratistas.", "Verificar antes de iniciar labores y periódicamente la afiliación vigente al Sistema General de Riesgos Laborales (ARL) y seguridad social."] }
     ] },
-  { bloque: "Reglamento y EPP", titulo: "Elementos de protección personal (EPP)", icono: "casco",
-    intro: "Conjunto de elementos y dispositivos diseñados para proteger al trabajador contra accidentes y enfermedades causados por su actividad (Decreto 1072, art. 2.2.4.6.24).",
-    items: [
-      { t: "Uso obligatorio", d: "Se usan en todo momento mientras dure la exposición al peligro (físico, mecánico, químico, biológico, etc.)." },
-      { t: "La empresa los suministra", d: "Adecuados a la naturaleza del riesgo, seguros y eficientes para el usuario." },
-      { t: "Cuidado e inspección", d: "Inspecciónelos antes de usarlos, manténgalos limpios y en buen estado, y solicite el cambio cuando estén deteriorados." },
-      { t: "Falta grave", d: "El no uso de los EPP constituye una falta grave." }
-    ] },
+  { bloque: "Marco interno", titulo: "Elementos de protección personal (EPP)", icono: "casco",
+    intro: "(Decreto 1072 de 2015, Art. 2.2.4.6.24): conjunto de elementos y dispositivos, diseñados específicamente para proteger al trabajador contra accidentes y enfermedades que pudieran ser causados por agentes o factores generados de sus actividades de trabajo.",
+    cita: "La empresa suministra los EPP adecuados según el riesgo de la labor. Deben ser usados en todos los establecimientos de trabajo en donde los trabajadores estén expuestos a riesgos físicos, mecánicos, químicos, biológicos, etc." },
 
   /* ---------- 6. PELIGROS ---------- */
-  { bloque: "Peligros y riesgos", titulo: "Identificación de peligros y valoración de riesgos", icono: "lupa",
-    intro: "Usamos la GTC 45, Guía Técnica Colombiana para la identificación de los peligros y la valoración de los riesgos en seguridad y salud en el trabajo. En las siguientes pantallas verá los riesgos a los que estamos expuestos y cómo los controlamos." },
+  { bloque: "Peligros y riesgos", titulo: "Metodología de identificación de peligros (GTC 45)", icono: "lupa", pasos: true,
+    intro: "Pasos del proceso:",
+    items: [
+      { t: "Definir el instrumento y recolectar información.", d: "" },
+      { t: "Clasificar los procesos, actividades y tareas.", d: "" },
+      { t: "Identificar los peligros existentes.", d: "" },
+      { t: "Evaluar y valorar los riesgos asociados.", d: "" },
+      { t: "Definir los criterios de aceptabilidad del riesgo.", d: "" },
+      { t: "Elaborar el plan de acción para el control de riesgos.", d: "" },
+      { t: "Mantener, actualizar y documentar la matriz de peligros.", d: "" }
+    ] },
   { bloque: "Peligros y riesgos", titulo: "Riesgo biomecánico", icono: "postura",
-    intro: "Probabilidad de sufrir lesiones en músculos, huesos, articulaciones, tendones o ligamentos por esfuerzos o posturas inadecuadas.",
     cols: [
-      { t: "Causas", lista: ["Levantamiento de cargas pesadas", "Movimientos repetitivos", "Posturas forzadas o prolongadas", "Empujar o halar objetos", "Trabajo prolongado sentado o de pie"] },
-      { t: "Controles", lista: ["Capacitación en higiene postural", "Inspecciones y retroalimentación", "Evaluación del riesgo", "Uso de ayudas mecánicas", "Pausas activas"] }
+      { t: "¿Qué es?", texto: "Es la probabilidad de sufrir lesiones en músculos, huesos, articulaciones, tendones o ligamentos debido a esfuerzos físicos o posturas inadecuadas en el trabajo." },
+      { t: "¿Cómo identificarlo?", texto: "Se reconoce por el levantamiento o transporte manual de cargas pesadas, movimientos repetitivos, posturas forzadas o trabajo prolongado sentado o de pie." }
     ] },
   { bloque: "Peligros y riesgos", titulo: "Riesgo locativo", icono: "edificio",
-    intro: "Peligro asociado a las condiciones físicas del lugar de trabajo que pueden provocar caídas, golpes o atrapamientos.",
     cols: [
-      { t: "Causas", lista: ["Pisos mojados o resbalosos", "Superficies irregulares", "Escaleras sin pasamanos", "Falta de señalización", "Desorden", "Iluminación insuficiente", "Techos o estructuras en mal estado"] },
-      { t: "Controles", lista: ["Inspecciones regulares", "Programa de mantenimiento", "Capacitación en seguridad", "Controles de ingeniería y EPP adecuados", "Orden y aseo en los puestos de trabajo"] }
-    ] },
-  { bloque: "Peligros y riesgos", titulo: "Riesgo público", icono: "calle",
-    intro: "Posibilidad de sufrir daño por situaciones externas causadas por terceros: violencia, delincuencia o alteraciones del orden público.",
-    cols: [
-      { t: "Cuándo ocurre", lista: ["Actividades fuera de la empresa", "Manejo de dinero o mercancía", "Atención al público", "Desplazamientos por vías públicas", "Consecuencias: lesiones, daño psicológico, pérdidas económicas e incluso la muerte"] },
-      { t: "Controles", lista: ["Capacitación en autoprotección", "Protocolos de seguridad", "No manejar grandes sumas de dinero sin protección", "Uso de rutas seguras"] }
-    ] },
-  { bloque: "Peligros y riesgos", titulo: "Riesgo eléctrico", icono: "rayo",
-    intro: "Probabilidad de sufrir lesiones por contacto directo o indirecto con instalaciones, equipos o cables energizados.",
-    cols: [
-      { t: "Cuándo ocurre", lista: ["Contacto con cables pelados", "Manipular equipos sin desconectarlos", "Instalaciones defectuosas", "Sobrecarga de tomas", "Falta de puesta a tierra", "Consecuencias: descargas, quemaduras, paro cardíaco, caídas, incendios"] },
-      { t: "Controles", lista: ["Capacitación y formación", "Elementos de protección adecuados", "Inspección y mantenimiento periódico", "Señalización"] }
-    ] },
-  { bloque: "Peligros y riesgos", titulo: "Riesgo mecánico", icono: "engranaje",
-    intro: "Probabilidad de sufrir lesiones por contacto con máquinas, herramientas o elementos en movimiento: cortes, atrapamientos, golpes o aplastamientos.",
-    cols: [
-      { t: "Cómo ocurre", lista: ["Contacto con partes móviles (cuchillas, engranajes, correas)", "Herramientas mal usadas o sin protección", "Equipos sin resguardos", "Golpes por objetos que se mueven o caen", "Atrapamiento entre piezas"] },
-      { t: "Controles", lista: ["Capacitación al personal", "EPP adecuados", "Mantenimiento preventivo", "Procedimientos de trabajo seguro", "Herramientas en buen estado"] }
-    ] },
-  { bloque: "Peligros y riesgos", titulo: "Riesgo biológico", icono: "virus",
-    intro: "Probabilidad de enfermarse por microorganismos o agentes biológicos: virus, bacterias, hongos, parásitos o fluidos biológicos.",
-    cols: [
-      { t: "Cómo ocurre", lista: ["Contacto con sangre o fluidos corporales", "Manipulación de residuos biológicos", "Exposición a animales o vectores (picaduras, mordeduras, mosquitos)", "Enfermedades infecciosas"] },
-      { t: "Controles", lista: ["Capacitación al personal", "EPP adecuados", "Vacunación", "Lavado de manos y desinfección", "Control de fuentes de riesgo"] }
+      { t: "¿Qué es?", texto: "Es el peligro asociado a las condiciones físicas de la infraestructura y del entorno de trabajo que pueden provocar caídas, golpes o atrapamientos." },
+      { t: "¿Cómo identificarlo?", texto: "Se detecta al observar pisos mojados o irregulares, desorden en áreas de paso, escaleras sin pasamanos, falta de señalización, iluminación deficiente o estructuras en mal estado." }
     ] },
   { bloque: "Peligros y riesgos", titulo: "Riesgo físico", icono: "sol",
-    intro: "Daños a la salud por agentes físicos del ambiente laboral, a veces sin contacto directo.",
     cols: [
-      { t: "Cómo ocurre", lista: ["Ruido excesivo", "Temperaturas extremas", "Vibraciones", "Radiaciones", "Presión anormal", "Iluminación deficiente"] },
-      { t: "Controles", lista: ["EPP: tapones, ropa térmica, gafas", "Señalización de zonas de riesgo", "Ventilación, aislamiento y regulación de temperatura", "Rotación de personal", "Capacitación sobre agentes físicos"] }
+      { t: "¿Qué es?", texto: "Es la probabilidad de sufrir daños a la salud por agentes ambientales que actúan directamente sobre el cuerpo, incluso sin contacto físico directo." },
+      { t: "¿Cómo identificarlo?", texto: "Se identifica por la presencia de ruido excesivo, temperaturas extremas (frío o calor), vibraciones de herramientas o equipos, radiaciones o iluminación inadecuada." }
     ] },
-  { bloque: "Peligros y riesgos", titulo: "Riesgo psicosocial", icono: "mente",
-    intro: "Problemas de salud física o mental por la organización del trabajo o el ambiente laboral. Afecta el bienestar emocional, social y psicológico.",
+  { bloque: "Peligros y riesgos", titulo: "Riesgo eléctrico", icono: "rayo",
     cols: [
-      { t: "Cómo ocurre", lista: ["Exceso de carga laboral o jornadas largas", "Falta de control sobre las tareas", "Metas imposibles", "Acoso laboral", "Conflictos o falta de apoyo", "Inseguridad laboral"] },
-      { t: "Controles", lista: ["Mejor organización y planificación del trabajo", "Ambiente sano y colaborativo", "Manejo del estrés y resolución de conflictos", "Canales de comunicación y apoyo psicológico", "Evaluar la carga laboral periódicamente"] }
+      { t: "¿Qué es?", texto: "Es la probabilidad de sufrir lesiones (choques eléctricos, quemaduras) o daños materiales por el contacto directo o indirecto con la energía eléctrica." },
+      { t: "¿Cómo identificarlo?", texto: "Se reconoce por cables pelados o expuestos, tomas sobrecargadas, instalaciones defectuosas, falta de puesta a tierra o manipulación de equipos energizados." }
     ] },
-  { bloque: "Peligros y riesgos", titulo: "Fenómenos naturales", icono: "nube",
-    intro: "Daños por eventos naturales fuera del control humano.",
+  { bloque: "Peligros y riesgos", titulo: "Riesgo mecánico", icono: "engranaje",
     cols: [
-      { t: "Cómo ocurre", lista: ["Sismos o terremotos", "Inundaciones o deslizamientos", "Vendavales, tormentas y granizadas", "Erupciones volcánicas", "Incendios forestales"] },
-      { t: "Controles", lista: ["Planes de emergencia y evacuación", "Simulacros periódicos", "Infraestructura resistente y segura", "Capacitación en protocolos de seguridad"] }
+      { t: "¿Qué es?", texto: "Es la probabilidad de sufrir cortes, golpes, aplastamientos o atrapamientos al interactuar con máquinas, herramientas o piezas en movimiento." },
+      { t: "¿Cómo identificarlo?", texto: "Se detecta por partes móviles sin resguardos (engranajes, correas, cuchillas), herramientas defectuosas o mal utilizadas y objetos que pueden caer o desplazarse." }
     ] },
   { bloque: "Peligros y riesgos", titulo: "Riesgo químico", icono: "quimico",
-    intro: "Daños a la salud por exposición a sustancias químicas sólidas, líquidas o gaseosas, con efectos inmediatos o crónicos.",
     cols: [
-      { t: "Cómo ocurre", lista: ["Polvos, humos o vapores", "Gases tóxicos o inflamables", "Líquidos corrosivos o irritantes", "Productos reactivos o explosivos", "Fugas de gas natural"] },
-      { t: "Controles", lista: ["EPP: guantes, gafas, mascarillas", "Almacenamiento seguro", "Señalización de zonas", "Capacitación en manipulación segura", "Ventilación adecuada"] }
+      { t: "¿Qué es?", texto: "Es la probabilidad de sufrir daños agudos o crónicos en la salud por la exposición a sustancias químicas en estado sólido, líquido o gaseoso." },
+      { t: "¿Cómo identificarlo?", texto: "Se identifica por la presencia de polvos, humos, vapores, gases tóxicos o inflamables, líquidos corrosivos o irritantes, y envases sin rotular." }
+    ] },
+  { bloque: "Peligros y riesgos", titulo: "Riesgo psicosocial", icono: "mente",
+    cols: [
+      { t: "¿Qué es?", texto: "Es la probabilidad de desarrollar afectaciones físicas, mentales o emocionales derivadas de la organización del trabajo o del ambiente laboral." },
+      { t: "¿Cómo identificarlo?", texto: "Se reconoce por sobrecarga laboral, jornadas extensas, falta de claridad en las funciones, conflictos interpersonales o dificultades en el clima laboral." }
+    ] },
+  { bloque: "Peligros y riesgos", titulo: "Riesgo público", icono: "calle",
+    cols: [
+      { t: "¿Qué es?", texto: "Es la posibilidad de sufrir daños físicos, psicológicos o materiales debido a hechos externos causados por terceros fuera del control directo de la empresa." },
+      { t: "¿Cómo identificarlo?", texto: "Se identifica durante desplazamientos en vías públicas, actividades fuera de la oficina, exposición a delincuencia, violencia o alteraciones del orden público." }
+    ] },
+  { bloque: "Peligros y riesgos", titulo: "Riesgo biológico", icono: "virus",
+    cols: [
+      { t: "¿Qué es?", texto: "Es la probabilidad de contraer enfermedades o infecciones por contacto con microorganismos (virus, bacterias, hongos, parásitos) o fluidos biológicos." },
+      { t: "¿Cómo identificarlo?", texto: "Se detecta por exposición a ambientes con agentes infecciosos, manipulación de residuos biológicos, contacto con fluidos o presencia de animales y vectores." }
+    ] },
+  { bloque: "Peligros y riesgos", titulo: "Fenómenos naturales", icono: "nube",
+    cols: [
+      { t: "¿Qué es?", texto: "Es la probabilidad de que los trabajadores o las instalaciones sufran daños por eventos de la naturaleza fuera del control humano." },
+      { t: "¿Cómo identificarlo?", texto: "Se reconoce por la exposición geográfica o climática a sismos, terremotos, inundaciones, deslizamientos, tormentas eléctricas o vendavales." }
     ] },
 
   /* ---------- 7. COMITÉS Y EMERGENCIAS ---------- */
-  { bloque: "Comités y emergencias", titulo: "Contratistas", icono: "manos",
-    intro: "Decreto 1072 de 2015, artículo 2.2.4.6.28: el empleador debe garantizar que proveedores, contratistas y subcontratistas cumplan las normas de seguridad y salud en el trabajo durante el contrato.",
-    items: [
-      { t: "Comunicación", d: "Procurar canales de comunicación para la gestión de SST con proveedores, trabajadores en misión, contratistas y subcontratistas." },
-      { t: "Afiliación", d: "Verificar antes del inicio del trabajo, y periódicamente, la afiliación al Sistema General de Riesgos Laborales." }
-    ] },
-  { bloque: "Comités y emergencias", titulo: "COPASST", icono: "grupo",
-    intro: "Comité Paritario de Seguridad y Salud en el Trabajo: organismo interno conformado por representantes del empleador y de los trabajadores.",
-    items: [
-      { t: "Función", d: "Promocionar, divulgar y controlar las actividades del Sistema de Gestión de Seguridad y Salud en el Trabajo." },
-      { t: "Propone", d: "Medidas y actividades que procuren y mantengan la salud en los lugares y ambientes de trabajo." },
-      { t: "Escucha", d: "Estudia y considera las sugerencias de los trabajadores en materia de medicina, higiene y seguridad industrial." },
-      { t: "Investiga", d: "Participa en la investigación de los accidentes de trabajo." }
-    ] },
-  { bloque: "Comités y emergencias", titulo: "Comité de Convivencia Laboral (CCL)", icono: "corazon",
-    intro: "Medida preventiva del acoso laboral que protege a los trabajadores contra los riesgos psicosociales.",
-    items: [
-      { t: "Función principal", d: "Examinar de manera confidencial los casos en que se formule queja o reclamo que pueda constituir acoso laboral." },
-      { t: "Quejas", d: "Recibe y da trámite a las quejas y a las pruebas que las soportan." },
-      { t: "Buzón del CCL", d: "ccl_buzon@prosolutions-int.com" }
-    ] },
-  { bloque: "Comités y emergencias", titulo: "Plan de emergencia", icono: "sirena",
-    intro: "Conjunto de acciones organizadas y definidas para prevenir, responder y controlar situaciones que pongan en peligro a las personas, las instalaciones o el medio ambiente. En nuestras instalaciones las amenazas incluyen sismos, vendavales, lluvias fuertes, granizadas, tormentas, incendios, fugas de gas natural, atentados, hurtos y atracos.",
+  { bloque: "Comités y emergencias", titulo: "Comités de participación", icono: "grupo",
     cols: [
-      { t: "El plan contiene", lista: ["Identificación de riesgos", "Organización y responsabilidades", "Procedimientos de actuación", "Vías y rutas de evacuación"] },
-      { t: "Y además", lista: ["Equipos y recursos", "Comunicación", "Simulacros y capacitación", "Evaluación y mejora"] }
+      { t: "COPASST · Vigencia 2026-2028", texto: "Comité Paritario de Seguridad y Salud en el Trabajo. Promociona, divulga y vigila el cumplimiento del SG-SST con representantes del empleador y trabajadores.",
+        lista: ["Representantes del empleador: Diana Palmar y Judith Romero.", "Representantes de los trabajadores: Ivan Chipiaje y Fredy Duque."] },
+      { t: "Comité de Convivencia Laboral (CCL) · Vigencia 2025-2027", texto: "Previene el acoso laboral y protege frente a riesgos psicosociales. Correo de contacto para dar trámite a las quejas presentadas y pruebas que lo soportan: ccl_buzon@prosolutions-int.com",
+        lista: ["Representantes del empleador: Tatiana Moreno y Judith Romero.", "Representantes de los trabajadores: Natalia Amaya y Brayan Junca."] }
     ] },
+  { bloque: "Comités y emergencias", titulo: "Plan de emergencias", icono: "sirena",
+    intro: "Contamos con un Plan de Prevención, Preparación y Respuesta ante Emergencias diseñado para actuar de manera rápida y segura ante cualquier imprevisto. Desde tu primer día, recuerda ubicar:",
+    items: [
+      { t: "Salida de evacuación", d: "La ruta principal de salida es por la puerta de ingreso. Mantén la calma, camina rápido sin correr y no te devuelvas por objetos personales." },
+      { t: "Ante una alarma de evacuación", d: "Suspende tus actividades, conserva la calma, sigue la ruta señalizada sin devolverte por objetos personales y repórtate en el punto de encuentro." },
+      { t: "Punto de encuentro", d: "Una vez afuera, dirígete directamente hacia el parque y permanece allí con tu grupo hasta que se realice el conteo de personal y se autorice el reingreso." },
+      { t: "Brigada de emergencia integral", d: "Ellos son las personas capacitadas para guiarte y apoyarte durante una evacuación. Puedes identificarlos porque llevan brazalete y están conformados por: Brayan Junca, Nicolas Espitia, Lina Angel, Natalia Amaya y Tatiana Moreno." }
+    ],
+    citaFinal: "Recuerda: en una emergencia, sigue siempre las instrucciones de nuestros brigadistas; ellos tienen la autoridad para coordinar la evacuación de forma segura." },
 
   /* ---------- 8. AMBIENTAL ---------- */
+  { bloque: "Gestión ambiental", titulo: "Sistema de gestión ambiental: separación de residuos", icono: "reciclar",
+    intro: "Código de colores nacional (Resolución 2184 de 2019):",
+    comp: "residuos",
+    nota: "Nota importante: baterías, luminarias, tóneres y residuos electrónicos (RAEE) deben depositarse únicamente en los puntos autorizados." },
   { bloque: "Gestión ambiental", titulo: "Cambio climático", icono: "planeta",
-    intro: "Modificación sostenida del clima de la Tierra causada por la actividad humana o por procesos naturales, que altera la temperatura, las lluvias y los fenómenos extremos.",
-    cols: [
-      { t: "Causas y consecuencias", lista: ["Quema de combustibles fósiles y emisiones de CO₂", "Deforestación y agricultura intensiva (metano y óxido nitroso)", "Aumento de la temperatura global y deshielo", "Subida del nivel del mar e inundaciones", "Más sequías, huracanes y tormentas; pérdida de biodiversidad"] },
-      { t: "Lo que podemos hacer", lista: ["Reducir emisiones de gases de efecto invernadero", "Usar energías renovables", "Reforestar y conservar ecosistemas", "Optimizar el consumo de recursos y reciclar", "Educación y conciencia ambiental"] }
+    intro: "El cambio climático es la modificación sostenida del clima de la Tierra causada por la actividad humana o procesos naturales, que altera patrones de temperatura, precipitaciones y fenómenos extremos. El aumento de emisiones de gases de efecto invernadero (CO₂, CH₄, N₂O) provoca calentamiento global, fenómenos climáticos extremos, escasez de agua y pérdida de biodiversidad.",
+    titItems: "¿Cómo contribuimos desde nuestro rol?",
+    items: [
+      { t: "Eficiencia energética", d: "Apagar luces, monitores, aires acondicionados y equipos que no estén en uso. Aprovechar al máximo la luz natural." },
+      { t: "Uso responsable del agua", d: "Reportar de inmediato fugas o goteos en baños y áreas comunes, y evitar el desperdicio durante las labores de limpieza o producción." },
+      { t: "Gestión de residuos (3R)", d: "Separar correctamente los residuos en los puntos ecológicos (aprovechables, orgánicos y no aprovechables) y reducir el uso de papel priorizando documentos digitales." }
     ] },
-  { bloque: "Gestión ambiental", titulo: "Código de colores para separar residuos", icono: "reciclar", comp: "residuos",
-    intro: "Código nacional de colores para la separación en la fuente (Resolución 2184 de 2019):" },
 
   /* ---------- 9. CALIDAD ---------- */
-  { bloque: "Gestión de calidad", titulo: "Gestión documental", icono: "carpeta",
-    intro: "La información documentada del SIG está disponible en Microsoft Teams, en la carpeta «SIG», organizada por proceso.",
+  { bloque: "Gestión de calidad", titulo: "Sistema de gestión de calidad: gestión documental", icono: "carpeta",
+    intro: "Es el conjunto de normas, herramientas y prácticas que utilizamos para crear, organizar, almacenar, consultar y conservar todos los documentos y registros de nuestra empresa de manera segura y ordenada.",
+    cita: "Ubicación oficial: Plataforma Microsoft Teams > Carpeta SIG (organizada por procesos).",
+    titChips: "Carpetas por proceso:",
+    chips: ["Planeación Estratégica (PE)", "Gestión de Proyectos (GP)", "Compras (CO)", "Ventas (VE)", "Administración y Finanzas (AF)", "HSEQ", "Infraestructura (IF)", "Talento Humano (TH)", "Tecnología (IT)", "Comunicaciones"],
+    titItems: "Reglas de uso",
     items: [
-      { t: "Formatos", d: "Los documentos principales están en PDF; los asociados, en archivo nativo para su uso y para generar evidencias." },
-      { t: "Control", d: "Los anexos tienen código, versión y fecha de actualización; por ser informativos no llevan control de cambios." }
+      { t: "Documentos principales (políticas, manuales, procedimientos)", d: "En formato PDF controlado." },
+      { t: "Documentos asociados (formatos y anexos)", d: "En archivo nativo editable para generar registros de la operación." },
+      { t: "Usa siempre documentos vigentes", d: "Antes de llenar un formato o seguir un instructivo, asegúrate de descargarlo desde nuestro SIG. Nunca uses copias impresas antiguas o archivos guardados de hace meses, ya que pueden estar desactualizados." },
+      { t: "Diligencia los registros correctamente", d: "Los formatos son la prueba de nuestro trabajo. Llénalos de forma completa, clara, sin tachones y en los tiempos establecidos." },
+      { t: "Cuida la confidencialidad", d: "La información de la empresa, clientes y colaboradores es valiosa. No compartas documentos internos con personas externas sin autorización y protege tus claves de acceso." },
+      { t: "Cero papel innecesario", d: "Prioriza el archivo y la consulta digital. Imprime únicamente cuando sea estrictamente necesario para apoyar nuestro compromiso ambiental." }
     ] },
   { bloque: "Gestión de calidad", titulo: "Almacenamiento de registros por proceso", icono: "nube",
     items: [
-      { t: "SAP ERP", d: "Administración y Finanzas, Compras, Ventas y Gestión de Proyectos." },
-      { t: "Salesforce", d: "Ventas y Gestión de Proyectos (casos de soporte)." },
-      { t: "SharePoint / OneDrive / Teams", d: "Planeación Estratégica, Administración y Finanzas, HSEQ, Talento Humano, Infraestructura, Gestión de Proyectos, Compras y Ventas." },
-      { t: "Server 2021", d: "Gestión de Proyectos." }
+      { t: "SAP ERP", d: "Administración y Finanzas, Compras, Ventas, Gestión de Proyectos" },
+      { t: "Salesforce", d: "Ventas" },
+      { t: "SharePoint", d: "Gestión de Proyectos (\"Casos de soporte\")" },
+      { t: "OneDrive", d: "Planeación Estratégica, Administración y Finanzas, HSEQ, Talento Humano, Infraestructura, Gestión de Proyectos, Compras, Ventas" },
+      { t: "Server 2021", d: "Gestión de Proyectos" }
     ] },
 
-  /* ---------- CIERRE ---------- */
-  { bloque: "Cierre", titulo: "Para recordar siempre", icono: "estrella", final: true,
-    cita: "En cada decisión que tomamos por la seguridad y el medio ambiente, forjamos el camino hacia un futuro más seguro y sostenible para todos.",
+  /* ---------- 10. CIERRE ---------- */
+  { bloque: "Cierre", titulo: "Nuestro compromiso diario en HSEQ", icono: "check",
     items: [
-      { t: "Reporte siempre", d: "Peligros, actos y condiciones inseguras, incidentes y accidentes: de inmediato." },
-      { t: "Ahora sigue la evaluación", d: "Responda con calma. Se aprueba con el 80 % o más y, si no lo logra, puede repasar e intentarlo de nuevo." }
-    ] }
+      { t: "", d: "Conocer y aplicar la Política Integral y los procedimientos de tu proceso." },
+      { t: "", d: "Usar y cuidar correctamente los elementos de protección personal asignados." },
+      { t: "", d: "Reportar de inmediato actos inseguros, condiciones inseguras, incidentes o accidentes." },
+      { t: "", d: "Cumplir los protocolos HSEQ tanto en Process Solutions como en las sedes de nuestros clientes." },
+      { t: "", d: "Contribuir al ahorro de recursos y a la correcta separación de residuos." }
+    ] },
+  { bloque: "Cierre", titulo: "¡Gracias por tu participación!", icono: "estrella", final: true,
+    cita: "En cada decisión que tomamos por la seguridad, la calidad y el medio ambiente, construimos un futuro más seguro y sostenible para todos." }
 ];
 
 /* ============================================================
@@ -269,41 +243,40 @@ window.PS_CONTENIDO = [
    Logos de clientes: guarde cada logo como PNG en img/clientes/
    con el nombre indicado en "logo" (ej. img/clientes/ecopetrol.png).
    Si el archivo no existe, se muestra el nombre del cliente.
-   fondo: "oscuro" (logos blancos) o "gris" para que el logo se vea con sus colores originales.
    ============================================================ */
 window.PS_DATOS = {
   clientes: [
-    { n: "Ecopetrol", s: "Energía e hidrocarburos", logo: "ecopetrol" },
     { n: "Cenit", s: "Transporte de hidrocarburos", logo: "cenit" },
-    { n: "ODL", s: "Oleoducto de los Llanos", logo: "odl" },
-    { n: "Hocol", s: "Exploración y producción", logo: "hocol" },
-    { n: "GeoPark", s: "Exploración y producción", logo: "geopark" },
-    { n: "Frontera Energy", s: "Exploración y producción", logo: "frontera" },
-    { n: "Canacol Energy", s: "Gas natural", logo: "canacol" },
     { n: "Esenttia", s: "Petroquímica", logo: "esenttia" },
+    { n: "Frontera Energy", s: "Exploración y producción", logo: "frontera" },
+    { n: "Hocol", s: "Exploración y producción", logo: "hocol" },
     { n: "Yara", s: "Fertilizantes", logo: "yara" },
+    { n: "GeoPark", s: "Exploración y producción", logo: "geopark" },
+    { n: "Ecopetrol", s: "Energía e hidrocarburos", logo: "ecopetrol" },
+    { n: "Canacol Energy", s: "Gas natural", logo: "canacol" },
+    { n: "ODL", s: "Oleoducto de los Llanos", logo: "odl" },
     { n: "EPM", s: "Servicios públicos", logo: "epm" }
   ],
   acreditaciones: [
-    { t: "ISO 9001:2015", s: "Gestión de la calidad", d: "Certificado CO26.05892 · Bureau Veritas" },
-    { t: "ISO 14001:2015", s: "Gestión ambiental", d: "Certificado CO26.05893 · Bureau Veritas" },
-    { t: "ISO 45001:2018", s: "Seguridad y salud en el trabajo", d: "Certificado CO26.05894 · Bureau Veritas" },
-    { t: "Honeywell Platinum", s: "Channel Partner · Industrial Automation", d: "Distribuidor autorizado de productos de automatización industrial en Colombia" }
+    { t: "ISO 9001:2015", s: "Sistema de Gestión de la Calidad", d: "" },
+    { t: "ISO 14001:2015", s: "Sistema de Gestión Ambiental", d: "" },
+    { t: "ISO 45001:2018", s: "Sistema de Gestión de Seguridad y Salud en el Trabajo", d: "" },
+    { t: "Honeywell Platinum Channel Partner", s: "Alianza", d: "Distribuidor autorizado de productos de automatización industrial en Colombia" }
   ],
   mapa: {
     estrategico: ["Planeación Estratégica"],
     misionales: ["Ventas", "Compras", "Gestión de Proyectos"],
-    soporte: ["Talento Humano", "Administración y Finanzas", "Infraestructura", "HSEQ", "Comunicaciones"]
+    soporte: ["Comunicaciones y Mercadeo (CM)", "HSEQ", "Infraestructura", "Administración y Financiero", "Talento Humano"]
   },
   phva: [
-    { l: "P", t: "Planear", d: "Se definen metas y métodos, se identifican y tratan los riesgos, se motiva y capacita." },
-    { l: "H", t: "Hacer", d: "Se ejecuta todo lo planeado." },
-    { l: "V", t: "Verificar", d: "Se miden los indicadores frente a la meta, se analizan los resultados y se buscan oportunidades de mejora." },
-    { l: "A", t: "Actuar", d: "Se eliminan las no conformidades, se toman acciones correctivas y se definen planes de mejora." }
+    { l: "P", t: "Planear", d: "Definir metas, métodos y controles de riesgos; motivar y capacitar." },
+    { l: "H", t: "Hacer", d: "Ejecutar todo lo planteado según los procedimientos." },
+    { l: "V", t: "Verificar", d: "Medir indicadores, analizar resultados e identificar oportunidades de mejora." },
+    { l: "A", t: "Actuar", d: "Eliminar no conformidades mediante acciones correctivas y planes de mejora." }
   ],
   residuos: [
-    { color: "blanca", t: "Bolsa blanca", s: "Aprovechables", d: "Plástico, vidrio, metales, papel y cartón limpios y secos." },
-    { color: "verde", t: "Bolsa verde", s: "Orgánicos aprovechables", d: "Restos de comida, residuos del corte de césped y poda de jardín." },
-    { color: "negra", t: "Bolsa negra", s: "No aprovechables", d: "Papel higiénico, servilletas, papeles y cartones contaminados con comida, papeles metalizados." }
+    { color: "blanca", t: "Caneca blanca", s: "Residuos aprovechables", d: "Plástico, cartón, vidrio, papel y metales (limpios y secos)." },
+    { color: "verde", t: "Caneca verde", s: "Residuos orgánicos aprovechables", d: "Restos de comida y desechos agrícolas." },
+    { color: "negra", t: "Caneca negra", s: "Residuos no aprovechables", d: "Papel higiénico, servilletas, tapabocas, papeles y cartones contaminados con comida, empaques metalizados." }
   ]
 };

@@ -104,6 +104,8 @@ button{font:inherit}
 .chips-lista span{padding:8px 14px;border-radius:999px;background:var(--acento-bg);color:var(--acento);font-weight:700;font-size:15px}
 .cuerpo>.clientes+.acred{margin-top:16px}
 .aviso.nota{margin:16px 0 0}
+.item p.solo{margin:0;color:var(--ink);font-weight:600}
+.sub-items{margin:22px 0 10px;font-size:18px;font-weight:800}
 .cita.cita-final{margin:20px 0 0}
 
 /* ---------- Componentes gráficos ---------- */
