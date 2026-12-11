@@ -183,7 +183,7 @@ window.PS_CONTENIDO = [
       { t: "Salida de evacuación", d: "La ruta principal de salida es por la puerta de ingreso. Mantén la calma, camina rápido sin correr y no te devuelvas por objetos personales." },
       { t: "Ante una alarma de evacuación", d: "Suspende tus actividades, conserva la calma, sigue la ruta señalizada sin devolverte por objetos personales y repórtate en el punto de encuentro." },
       { t: "Punto de encuentro", d: "Una vez afuera, dirígete directamente hacia el parque y permanece allí con tu grupo hasta que se realice el conteo de personal y se autorice el reingreso." },
-      { t: "Brigada de emergencia integral", d: "Ellos son las personas capacitadas para guiarte y apoyarte durante una evacuación. Puedes identificarlos porque llevan brazalete y están conformados por: Brayan Junca, Nicolas Espitia, Lina Angel, Natalia Amaya y Tatiana Moreno." }
+      { t: "Brigada de emergencia integral", d: "Ellos son las personas capacitadas para guiarte y apoyarte durante una evacuación. Puedes identificarlos porque llevan brazalete y están conformados por: Brayan Junca, Nicolas Espitia, Natalia Amaya y Tatiana Moreno." }
     ],
     citaFinal: "Recuerda: en una emergencia, sigue siempre las instrucciones de nuestros brigadistas; ellos tienen la autoridad para coordinar la evacuación de forma segura." },
 
